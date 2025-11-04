@@ -184,4 +184,4 @@ Learning Python FastAPI step by step 🐍💡
 * [Pydantic Docs](https://docs.pydantic.dev/)
 * [Uvicorn](https://www.uvicorn.org/)
 
-```
+---

@@ -1,12 +1,14 @@
 from typing import List, Optional
 from fastapi import Body, FastAPI, Path, Query
 from pydantic import BaseModel, Field
+from routers import items
 
 app = FastAPI(
     title="FastAPI Demo App",
     description="A simple FastAPI learning project demonstrating routes, query params, path params, and request bodies.",
     version="1.0.0",
 )
+app.include_router(items.router)
 
 
 # Basic route returning a welcome message
@@ -22,13 +24,13 @@ def say_hello(name: str):
 
 
 # Route with query parameters
-@app.get("/items")
-def read_item(skip: int = 0, limit: int = 10):
-    """
-    Demonstrates query parameters.
-    Example: `/items?skip=5&limit=10`
-    """
-    return {"skip": skip, "limit": limit}
+# @app.get("/items")
+# def read_item(skip: int = 0, limit: int = 10):
+#     """
+#     Demonstrates query parameters.
+#     Example: `/items?skip=5&limit=10`
+#     """
+#     return {"skip": skip, "limit": limit}
 
 
 # Route that returns the square of a number
@@ -81,29 +83,29 @@ def search_items(
     return {"query": q, "limit": limit}
 
 
-@app.put("/items/{item_id}")
-def update_item(
-    item_id: int = Path(..., ge=1, title="The ID of the item to update"),
-    category: str = Query("general", description="Item category"),
-    item: Item = Body(..., description="The item data to update"),
-):
-    """
-    Updates an item with a given ID and category.
+# @app.put("/items/{item_id}")
+# def update_item(
+#     item_id: int = Path(..., ge=1, title="The ID of the item to update"),
+#     category: str = Query("general", description="Item category"),
+#     item: Item = Body(..., description="The item data to update"),
+# ):
+#     """
+#     Updates an item with a given ID and category.
     
-    Example `curl`:
-    ```bash
-    curl -X PUT "http://127.0.0.1:8000/items/123?category=phones" \
-        -H "Content-Type: application/json" \
-        -d '{"name": "Redmi Note 9 Pro Max", "price": 18000}'
-    ```
-    """
-    return {"item_id": item_id, "category": category, **item.model_dump()}
+#     Example `curl`:
+#     ```bash
+#     curl -X PUT "http://127.0.0.1:8000/items/123?category=phones" \
+#         -H "Content-Type: application/json" \
+#         -d '{"name": "Redmi Note 9 Pro Max", "price": 18000}'
+#     ```
+#     """
+#     return {"item_id": item_id, "category": category, **item.model_dump()}
 
 
-@app.delete("/items/{item_id}", summary="Delete an item")
-def delete_item(item_id: int = Path(..., ge=1, description="ID of item to delete")):
-    """Simulate deletion of an item."""
-    return {"message": f"Item {item_id} has been deleted successfully."}
+# @app.delete("/items/{item_id}", summary="Delete an item")
+# def delete_item(item_id: int = Path(..., ge=1, description="ID of item to delete")):
+#     """Simulate deletion of an item."""
+#     return {"message": f"Item {item_id} has been deleted successfully."}
 
 
 @app.get("/discount", summary="Apply discount conditionally")
